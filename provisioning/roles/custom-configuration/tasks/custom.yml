@@ -1,0 +1,6 @@
+---
+# Image-specific function hooks for Enterprise-VLAN-Switch
+# Add service checks / app config for this image here.
+- name: Record image under test
+  ansible.builtin.debug:
+    msg: "SUT image Enterprise-VLAN-Switch (enterprise-vlan-switch)"

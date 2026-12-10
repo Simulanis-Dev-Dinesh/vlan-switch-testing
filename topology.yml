@@ -1,0 +1,39 @@
+---
+name: mcte-enterprise-vlan-switch-test
+
+hosts:
+  - name: enterprise-vlan-switch
+    base_box:
+      image: Enterprise-VLAN-Switch
+      mgmt_user: ubuntu
+    flavor: mcte.webdashboard
+
+routers:
+  - name: edge
+    base_box:
+      image: debian-12-x86_64
+      mgmt_user: debian
+    flavor: standard.small
+
+wan:
+  name: wan
+  cidr: 100.64.24.0/24
+
+networks:
+  - name: lan
+    cidr: 10.50.24.0/24
+
+net_mappings:
+  - host: enterprise-vlan-switch
+    network: lan
+    ip: 10.50.24.10
+
+router_mappings:
+  - router: edge
+    network: lan
+    ip: 10.50.24.1
+
+groups:
+  - name: mcte-vms
+    nodes:
+      - enterprise-vlan-switch
